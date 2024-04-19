@@ -52,7 +52,7 @@ Make sure you repeat the same on each node before proceeding to next.
 
 Disable SELINUX
 
-`nano /etc/selinux/config
+`nano /etc/selinux/config`
 
 Change SELINUX=enforcing to SELINUX=disabled
 Save and close the editor when you are finished.
