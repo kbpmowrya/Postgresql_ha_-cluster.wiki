@@ -62,7 +62,8 @@ The ports required for operating PostgreSQL HA cluster using (patroni, pgbouncer
 > 5000 HAProxy front-end listening port, required to establish connection to the back-end masater database server via pgbouncer port 6432.
 > 5001 HAProxy front-end listening port, required to establish connection to the back-end replica database servers via pgbouncer port 6432
 > 7000 HAProxy stats dashboard, required to access HAProxy web interface using HTTP.
-***
+
+
 
 You can allow these required ports from firewalld using the following command:
 
