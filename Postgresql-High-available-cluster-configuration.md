@@ -30,7 +30,6 @@ will be installed on all nodes (Patroni, PostgreSQL, PgBouncer, Etcd, HAProxy, K
  pgsql02	192.168.56.232	(Patroni, PostgreSQL, PgBouncer, Etcd, HAProxy, Keepalived)
  pgsql03	192.168.56.233	(Patroni, PostgreSQL, PgBouncer, Etcd, HAProxy, Keepalived)
 ```
-***
 
 SHARED IP(192.168.56.200)
 We will install all the patroni cluster components on these three virtual machines.
