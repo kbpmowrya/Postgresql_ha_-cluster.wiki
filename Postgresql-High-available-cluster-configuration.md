@@ -60,7 +60,8 @@ Save and close the editor when you are finished.
 Make sure you repeat the same on each node before proceeding to next. When you are finished, reboot each node to make the changes effect:
 shutdown -r now (or run "setenforce 0" to avoid restart)
 
-Configure Firewalld
+* Configure Firewalld
+
 The ports required for operating PostgreSQL HA cluster using (patroni, pgbouncer, etcd, haproxy, keepalived) are the following:
 
 * 5432 Postgres database standard port.
@@ -72,10 +73,8 @@ The ports required for operating PostgreSQL HA cluster using (patroni, pgbouncer
 * 5001 HAProxy front-end listening port, required to establish connection to the back-end replica database servers via pgbouncer port 6432
 * 7000 HAProxy stats dashboard, required to access HAProxy web interface using HTTP.
 
-
-
 You can allow these required ports from firewalld using the following command:
-
+```bash
 sudo firewall-cmd --zone=public --add-port=5432/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=6432/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=8008/tcp --permanent
@@ -87,8 +86,8 @@ sudo firewall-cmd --zone=public --add-port=5001/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=7000/tcp --permanent
 sudo firewall-cmd --add-rich-rule='rule protocol value="vrrp" accept' --permanent
 sudo firewall-cmd --reload
-
-or disable firewall by "systemctl stop firewalld" then "systemctl disable firewalld"
+```
+or disable firewall by `"systemctl stop firewalld"` then `"systemctl disable firewalld"`
 Make sure you repeat the same on each node before proceeding to next.   
 Install Required Repository
 Type below command to install EPEL repo on your oracle Linux servers:
