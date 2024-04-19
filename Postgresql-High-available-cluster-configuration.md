@@ -3,6 +3,7 @@ Virtual box setting. Should have two network adaptors. 1st for host on for host 
 * cpu = 4 core
 * RAM = 4 GB
 * Disk = 50
+
 Patroni high availability cluster is comprised of the following components:
 
 PostgreSQL database is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.
