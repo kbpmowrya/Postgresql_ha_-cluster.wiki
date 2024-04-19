@@ -969,27 +969,27 @@ You can manually test HAProxy failover scenario by killing haproxy on your MASTE
 Test Patroni Cluster
 You can test your Patroni cluster by initiating a database connection request from any of your applications (psql) for example using your (shared_ip:port):
  
-psql -h 192.168.56.200 -p 5000 -U postgres
-If everything was configured properly as described in the tutorial, this will connect you to your master database as you can see in the image below.
-[root@pgsql01 ~]# psql -h 192.168.56.200 -p 5000 -U postgres
-Password for user postgres:
-psql (15.3)
-Type "help" for help.
+`psql -h 192.168.56.200 -p 5000 -U postgres`
+`If everything was configured properly as described in the tutorial, this will connect you to your master database as you can see in the image below.`
+`[root@pgsql01 ~]# psql -h 192.168.56.200 -p 5000 -U postgres`
+`Password for user postgres:`
+`psql (15.3)`
+`Type "help" for help.`
 
-postgres=# \conninfo
-You are connected to database "postgres" as user "postgres" on host "192.168.56.200" at port "5000".
-postgres=# \l
-                                                 List of databases
-   Name    |  Owner   | Encoding |   Collate   |    Ctype    | ICU Locale | Locale Provider |   Access privileges
------------+----------+----------+-------------+-------------+------------+-----------------+-----------------------
- postgres  | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            |
- template0 | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            | =c/postgres          +
-           |          |          |             |             |            |                 | postgres=CTc/postgres
- template1 | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            | =c/postgres          +
-           |          |          |             |             |            |                 | postgres=CTc/postgres
- testdb    | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            | =Tc/postgres         +
-           |          |          |             |             |            |                 | postgres=CTc/postgres+
-           |          |          |             |             |            |                 | testuser=CTc/postgres
+`postgres=# \conninfo`
+`You are connected to database "postgres" as user "postgres" on host "192.168.56.200" at port "5000".`
+`postgres=# \l`
+                                                 `List of databases`
+   `Name    |  Owner   | Encoding |   Collate   |    Ctype    | ICU Locale | Locale Provider |   Access privileges`
+`-----------+----------+----------+-------------+-------------+------------+-----------------+-----------------------`
+ `postgres  | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            |`
+ `template0 | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            | =c/postgres          +`
+           `|          |          |             |             |            |                 | postgres=CTc/postgres`
+ `template1 | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            | =c/postgres          +`
+           `|          |          |             |             |            |                 | postgres=CTc/postgres`
+ `testdb    | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 |            | libc            | =Tc/postgres         +`
+           `|          |          |             |             |            |                 | postgres=CTc/postgres+`
+           `|          |          |             |             |            |                 | testuser=CTc/postgres`
 Next, execute two reads-requests to verify HAProxy round-robin load balancing mechanism is working as intended:
  
 psql -h 192.168.56.200 -p 5001 -U postgres -t -c "select inet_server_addr()"
