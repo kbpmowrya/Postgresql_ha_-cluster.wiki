@@ -38,16 +38,22 @@ Now that you have understood patroni cluster components and its requirements,
 so lets begin with the following steps to build a highly available patroni cluster with postgres database version 15 on Oracle Linux release 8.
 Prepare your Linux server to run patroni cluster
 
-Log in to your Linux server using a non-root user with sudo privileges and perform the following steps.
-Set correct timezone on each node:timedatectl set-timezone Asia/Riyadh
-`nano /etc/hosts`
-`192.168.56.231 pgsql01.localdomain pgsql01`
-`192.168.56.232 pgsql02.localdomain pgsql02`
-`192.168.56.233 pgsql03.localdomain pgsql03`
-Save and close the editor when you are finished.
+* Log in to your Linux server using a non-root user with sudo privileges and perform the following steps.
+* Set correct timezone on each node:timedatectl set-timezone Asia/Riyadh
+```bash
+nano /etc/hosts`
+192.168.56.231 pgsql01.localdomain pgsql01
+192.168.56.232 pgsql02.localdomain pgsql02
+192.168.56.233 pgsql03.localdomain pgsql03
+```
+* Save and close the editor when you are finished.
+
 Make sure you repeat the same on each node before proceeding to next.
+
 Disable SELINUX
-nano /etc/selinux/config
+
+`nano /etc/selinux/config
+
 Change SELINUX=enforcing to SELINUX=disabled
 Save and close the editor when you are finished.
 
